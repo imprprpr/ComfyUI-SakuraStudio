@@ -1,0 +1,183 @@
+/* Keep the appearance switch reachable even with theme styling off. */
+#comfyui-studio-dock {
+  display:flex; gap:18px; align-items:center; flex-shrink:0;
+  user-select:none; font:12px "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+body > #comfyui-studio-dock {
+  position:fixed; right:12px; bottom:64px; z-index:900; border-radius:10px;
+  padding:4px; background:#211929ef;
+}
+#comfyui-studio-dock > div { gap:16px }
+#comfyui-studio-dock span {
+  position:relative; padding-bottom:4px; color:var(--studio-text-secondary);
+  font-size:10px; font-weight:600; letter-spacing:.06em;
+  --meter:var(--petal);
+}
+#comfyui-studio-dock b {
+  margin-left:5px; color:var(--studio-text-primary); font:600 11px "Segoe UI";
+  font-variant-numeric:tabular-nums; letter-spacing:0;
+}
+#comfyui-studio-dock .ram { --meter:#bdb5ff }
+#comfyui-studio-dock .high { --meter:#ffaf78 }
+#comfyui-studio-dock span::after {
+  content:""; position:absolute; inset:auto 0 0; height:2px; border-radius:2px;
+  background:linear-gradient(90deg,var(--meter) var(--used),#ffffff21 var(--used));
+}
+#comfyui-studio-dock button {
+  display:flex; align-items:center; gap:6px; cursor:pointer;
+  border:1px solid #ffffff19; border-radius:9px; padding:4px 10px;
+  background:var(--petal-wash,#403046); color:var(--petal,#ffd1e5);
+  font-weight:600; white-space:nowrap;
+}
+#comfyui-studio-dock button:is(:hover,[aria-expanded=true]) { background:var(--studio-selected-bg,#663c5a) }
+#comfyui-studio-dock svg { transition:transform .35s ease }
+#comfyui-studio-dock button:hover svg { transform:rotate(36deg) }
+@media (max-width:920px) { #comfyui-studio-dock > div { display:none!important } }
+
+@scope (html[data-studio-theme]) {
+  :scope {
+    --petal:color-mix(in srgb,var(--studio-accent) 52%,#fff);
+    --petal-wash:color-mix(in srgb,var(--studio-accent) 14%,transparent);
+    --studio-night:color-mix(in srgb,var(--studio-chrome-bg) 44%,#151321);
+    --studio-card:color-mix(in srgb,var(--studio-elevated-bg) 55%,#151423);
+    --studio-edge:color-mix(in srgb,var(--petal) 16%,transparent);
+    --studio-soft:0 6px 18px #13091f33, inset 0 0 0 1px var(--studio-edge);
+  }
+  #comfyui-studio-bg-layer::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(130deg,#29234632,transparent 45%,#4b1c410f),linear-gradient(0deg,#20132955,transparent 28%);
+  }
+  [data-testid=topbar-workflow-tabs] {
+    background:linear-gradient(110deg,var(--studio-night),var(--studio-card))!important;
+    border-bottom:1px solid var(--studio-edge)!important;
+    box-shadow:0 2px 12px #180f1b26!important;
+  }
+  [data-testid=topbar-workflow-tabs] .workflow-tabs-container {
+    background:transparent!important; backdrop-filter:none!important; padding-left:8px;
+  }
+  .workflow-tab > button { color:var(--studio-text-secondary)!important; text-shadow:none }
+  .workflow-tab > button[data-state=active] {
+    color:var(--studio-text-primary)!important;
+    background:linear-gradient(0deg,var(--petal-wash),transparent)!important;
+    box-shadow:inset 0 -2px var(--petal); border-radius:0;
+  }
+  [data-testid=workflow-dirty-indicator] { background:var(--petal); width:6px; height:6px }
+  .workflow-label { font-size:13px; max-width:clamp(132px,17vw,300px) }
+  .new-blank-workflow-button { color:var(--petal) }
+  .side-tool-bar-container, .comfyui-body-bottom {
+    background:linear-gradient(165deg,var(--studio-night),var(--studio-card))!important;
+    border-color:var(--studio-edge)!important;
+  }
+  .side-tool-bar-container button {
+    color:var(--studio-text-secondary); transition:color .15s,background-color .15s;
+  }
+  .side-tool-bar-container button:is(:hover,[aria-pressed=true],[data-state=open],.active) {
+    background:linear-gradient(90deg,var(--petal-wash),transparent)!important;
+    box-shadow:inset 3px 0 var(--petal); color:var(--petal)!important;
+  }
+  [data-testid=comfy-menu-button] { color:var(--petal)!important }
+  .floating-panel, [data-testid=queue-progress-overlay], .sidebar-content-container {
+    background:var(--studio-card)!important; border-color:var(--studio-edge)!important;
+    box-shadow:var(--studio-soft)!important; backdrop-filter:blur(12px)!important;
+    color:var(--studio-text-primary); border-radius:13px;
+  }
+  .floating-panel { padding:5px!important }
+  .floating-panel .bg-secondary, .floating-panel .queue-button-group {
+    background-color:#ffffff0d!important;
+  }
+  .floating-panel button:not(:disabled):hover { background-color:var(--petal-wash)!important; color:var(--petal) }
+  .actionbar-container { gap:5px!important }
+  .actionbar-container button { white-space:nowrap!important }
+  .actionbar-container [data-testid=action-bar-buttons] button,
+  [data-testid=legacy-topbar-container] .comfyui-button {
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    min-width:31px; height:32px!important; padding:0 7px!important;
+    border:0!important; border-radius:8px!important; box-shadow:none!important;
+    color:var(--studio-text-secondary)!important; background:transparent!important;
+    font:500 13px "Segoe UI","Microsoft YaHei UI",sans-serif!important;
+  }
+  [data-testid=legacy-topbar-container] .comfyui-button.primary,
+  .actionbar-container [data-testid=action-bar-buttons] button {
+    color:var(--petal)!important; background:var(--petal-wash)!important;
+  }
+  [data-testid=legacy-topbar-container] .comfyui-button:hover {
+    background:var(--studio-selected-bg)!important; color:white!important;
+  }
+  [data-testid=legacy-topbar-container] > div {
+    margin:0!important; flex-wrap:nowrap; gap:4px; width:max-content;
+  }
+  [data-testid=legacy-topbar-container] .comfyui-button-group { gap:2px; background:none; flex-shrink:0 }
+  .actionbar-container [data-testid=queue-button],
+  .actionbar-container [data-testid=queue-mode-menu-trigger] {
+    color:#251627!important; text-shadow:none; font-weight:700;
+    background:var(--petal)!important;
+  }
+  .actionbar-container [data-testid=queue-button] {
+    background:linear-gradient(110deg,#ffe4ed,var(--petal))!important;
+  }
+  .actionbar-container [data-testid=queue-button]:hover,
+  .actionbar-container [data-testid=queue-mode-menu-trigger]:hover { filter:brightness(1.08) }
+  [data-testid=queue-overlay-toggle] span { font-size:12px }
+  [data-testid=queue-progress-overlay] { border:1px solid var(--studio-edge) }
+  [data-testid=queue-progress-overlay] > div > :first-child { background:var(--petal-wash) }
+  #last-side-panel, [data-testid=properties-panel] { background:var(--studio-night)!important }
+  [data-testid=properties-panel] section > nav { padding-inline:8px }
+  [data-testid=properties-panel] section > nav > div { gap:3px }
+  [data-testid=properties-panel] [data-testid^="panel-tab-"] {
+    font-size:12px; padding-inline:6px; white-space:nowrap;
+  }
+  [data-testid=properties-panel] button[aria-selected=true] { color:var(--petal)!important }
+  .lg-node-header { background-image:linear-gradient(90deg,var(--petal-wash),transparent 70%) }
+  [data-testid=node-title] { color:var(--studio-text-primary) }
+  .pysssss-image-feed-menu :is(.pysssss-image-feed-btn,.size-control-handle) {
+    border:1px solid var(--studio-edge)!important; background:var(--studio-card)!important;
+    border-radius:8px!important; color:var(--studio-text-secondary)!important;
+  }
+
+  /* Size against the usable canvas, including when the inspector is open. */
+  #main-panel { container:studio-canvas / inline-size }
+  @container studio-canvas (max-width:1090px) {
+    [data-testid=legacy-topbar-container] .comfyui-button.primary span { display:none }
+    [data-testid=legacy-topbar-container] .comfyui-button:has(.mdi-puzzle) { width:32px }
+    [data-testid=legacy-topbar-container] button:is([title*="图像流"],[title*="Image Feed"]) {
+      font-size:0!important; width:32px; overflow:hidden; position:relative;
+    }
+    [data-testid=legacy-topbar-container] button:is([title*="图像流"],[title*="Image Feed"])::after {
+      content:""; position:absolute; inset:8px; width:16px; height:16px; background:currentColor;
+      mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='2' y='3' width='20' height='18' rx='3'/%3E%3Cpath d='M2 16l6-6 6 6 3-3 5 5'/%3E%3Ccircle cx='16' cy='8' r='1'/%3E%3C/svg%3E");
+    }
+    [data-testid=legacy-topbar-container] {
+      max-width:max(48px,calc(100cqw - 610px)); overflow-x:auto; scrollbar-width:thin;
+    }
+    .actionbar-container { gap:3px!important }
+  }
+  @container studio-canvas (max-width:895px) {
+    .actionbar-container {
+      width:min(410px,calc(100cqw - 175px)); flex-wrap:wrap;
+      justify-content:flex-end; overflow-x:auto; scrollbar-width:thin;
+    }
+    .actionbar-container > * { flex-shrink:0 }
+    [data-testid=legacy-topbar-container] { max-width:calc(100% - 40px) }
+    .actionbar-container > div:has(> [data-testid=actionbar-panel]) { height:32px }
+    [data-testid=queue-progress-overlay] { max-height:42vh }
+  }
+
+  #comfyui-studio-drawer {
+    background:linear-gradient(150deg,var(--studio-card),var(--studio-night))!important;
+    border:1px solid var(--studio-edge)!important; border-radius:18px!important;
+    padding:18px!important; box-shadow:0 14px 54px #10071966!important;
+    color-scheme:dark; accent-color:var(--petal);
+  }
+  #comfyui-studio-drawer > div:first-child {
+    padding-bottom:14px; border-bottom:1px solid var(--studio-edge);
+  }
+  #comfyui-studio-drawer > div:first-child span { display:flex; align-items:center; gap:8px }
+  #comfyui-studio-drawer svg { color:var(--petal) }
+  #comfyui-studio-drawer > div { min-height:29px }
+  #comfyui-studio-drawer output { min-width:40px; text-align:right; color:var(--petal); font-variant-numeric:tabular-nums }
+  #comfyui-studio-drawer input[type=range] { margin-left:auto; cursor:pointer }
+  #comfyui-studio-drawer input[type=checkbox] { width:16px; height:16px; cursor:pointer }
+  #comfyui-studio-drawer button:hover { color:var(--petal)!important; border-color:var(--petal)!important }
+  #comfyui-studio-drawer select { min-width:146px; padding:6px 8px!important; background:#262434!important }
+  #comfyui-studio-drawer option { background:#262434 }
+}
