@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="101" height="20" role="img" aria-label="License GPL v3">
+  <title>License GPL v3</title>
+  <path fill="#555" d="M0 0h53v20H0z"/>
+  <path fill="#719d24" d="M53 0h48v20H53z"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+    <text x="26.5" y="14">License</text>
+    <text x="77.0" y="14">GPL v3</text>
+  </g>
+</svg>

@@ -9,4 +9,4 @@ If Not fs.FileExists(python) Then
     WScript.Quit 1
 End If
 shell.CurrentDirectory = folder
-shell.Run Chr(34) & python & Chr(34) & " -s " & Chr(34) & fs.BuildPath(folder, "comfyui_client.py") & Chr(34), 0, False
+shell.Run Chr(34) & python & Chr(34) & " -s " & Chr(34) & fs.BuildPath(folder, "comfyui_client.py") & Chr(34), 1, False

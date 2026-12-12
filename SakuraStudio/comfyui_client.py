@@ -276,7 +276,25 @@ def on_closing():
             proc.kill()
 
 
+def activate_existing_window():
+    import ctypes
+    user32 = ctypes.windll.user32
+    hwnd = user32.FindWindowW(None, "Sakura Studio")
+    if not hwnd:
+        return False
+    name = ctypes.create_unicode_buffer(128)
+    user32.GetClassNameW(hwnd, name, len(name))
+    if not name.value.startswith("WindowsForms10.Window."):
+        return False
+    if user32.IsIconic(hwnd) or not user32.IsWindowVisible(hwnd):
+        user32.ShowWindowAsync(hwnd, 9)  # SW_RESTORE
+    user32.SetForegroundWindow(hwnd)
+    return True
+
+
 def main():
+    if activate_existing_window():
+        return
     pool = ThreadPoolExecutor(max_workers=1)
     try:
         startup = pool.submit(start_backend)

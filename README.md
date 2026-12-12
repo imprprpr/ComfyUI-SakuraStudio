@@ -1,6 +1,14 @@
 # ComfyUI Sakura Studio
 
-[English](README.en.md) · [安装](#安装) · [技术栈](#技术栈) · [许可证](LICENSE)
+[![License GPL v3](docs/badges/license.svg)](LICENSE)
+![Windows 10 / 11](docs/badges/windows.svg)
+![Python Portable](docs/badges/python.svg)
+![pywebview 6.2.1](docs/badges/desktop.svg)
+![Edge WebView2](docs/badges/engine.svg)
+![Frontend JS + CSS](docs/badges/frontend.svg)
+![HTTP aiohttp](docs/badges/http.svg)
+
+[English](README.en.md) · [安装](#安装) · [许可证](LICENSE)
 
 Sakura Studio 是面向 [ComfyUI Windows 便携版](https://github.com/Comfy-Org/ComfyUI) 的第三方桌面客户端和主题扩展。双击打开独立窗口，查看启动进度，再进入原有的工作流。模型、节点和输出目录沿用本机安装。
 
@@ -28,15 +36,7 @@ Sakura Studio 是面向 [ComfyUI Windows 便携版](https://github.com/Comfy-Org
 Install.cmd "D:\AI\ComfyUI_windows_portable"
 ```
 
-## 技术栈
-
-| 模块 | 技术 | 用途 |
-| --- | --- | --- |
-| 桌面客户端 | Python、pywebview、Microsoft Edge WebView2 | 原生窗口、进程管理、全屏和本地目录访问 |
-| 启动页 | HTML、CSS 动画、JavaScript、Shadow DOM | 花瓣动画、计时器、阶段指示与样式隔离 |
-| 工作台主题 | JavaScript ES Modules、ComfyUI 前端扩展 API、CSS 容器查询 | 主题切换、工具栏布局和资源状态 |
-| 本地接口 | Python、aiohttp、Pillow、PyTorch、psutil | 主题配置、壁纸预览、显存与内存统计 |
-| 安装与启动 | Windows Batch、VBScript | 定位便携版、复制文件、无控制台启动 |
+安装脚本使用 Windows Batch 和 VBScript。壁纸处理使用 Pillow，资源统计使用 PyTorch 和 psutil。
 
 安装脚本仅在缺少 pywebview 时尝试安装它。其余 Python 库沿用现有 ComfyUI 环境。资源统计依赖可用的 CUDA 设备和 psutil，缺失的指标会隐藏。
 

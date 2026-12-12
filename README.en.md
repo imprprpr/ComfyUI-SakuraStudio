@@ -1,6 +1,14 @@
 # ComfyUI Sakura Studio
 
-[简体中文](README.md) · [Installation](#installation) · [Tech stack](#tech-stack)
+[![License GPL v3](docs/badges/license.svg)](LICENSE)
+![Windows 10 / 11](docs/badges/windows.svg)
+![Python Portable](docs/badges/python.svg)
+![pywebview 6.2.1](docs/badges/desktop.svg)
+![Edge WebView2](docs/badges/engine.svg)
+![Frontend JS + CSS](docs/badges/frontend.svg)
+![HTTP aiohttp](docs/badges/http.svg)
+
+[简体中文](README.md) · [Installation](#installation)
 
 Sakura Studio is an independent Windows desktop launcher and theme extension for [ComfyUI Portable](https://github.com/Comfy-Org/ComfyUI). It opens your existing installation in a WebView2 window and keeps your workflows, models and output paths in place.
 
@@ -18,15 +26,7 @@ Development preview for Windows 10/11. Requires a working portable installation,
 
 For multiple installations, specify a target from Command Prompt with `Install.cmd "D:\AI\ComfyUI_windows_portable"`.
 
-## Tech stack
-
-| Layer | Technologies |
-| --- | --- |
-| Desktop window and process management | Python, pywebview, Microsoft Edge WebView2 |
-| Startup screen | HTML, CSS animations, JavaScript, Shadow DOM |
-| Workspace | JavaScript ES modules, ComfyUI frontend extension API, CSS container queries |
-| Local routes and metrics | aiohttp, Pillow, PyTorch, psutil from the existing ComfyUI environment |
-| Setup and launch | Windows Batch, VBScript |
+Setup uses Windows Batch and VBScript. The extension uses Pillow for wallpaper handling and PyTorch and psutil for resource metrics.
 
 ## Operation and removal
 

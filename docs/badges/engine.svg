@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="20" role="img" aria-label="Edge WebView2">
+  <title>Edge WebView2</title>
+  <path fill="#555" d="M0 0h40v20H0z"/>
+  <path fill="#007e76" d="M40 0h70v20H40z"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+    <text x="20.0" y="14">Edge</text>
+    <text x="75.0" y="14">WebView2</text>
+  </g>
+</svg>

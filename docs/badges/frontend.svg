@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="20" role="img" aria-label="Frontend JS + CSS">
+  <title>Frontend JS + CSS</title>
+  <path fill="#555" d="M0 0h78v20H0z"/>
+  <path fill="#6945b5" d="M78 0h61v20H78z"/>
+  <path stroke="white" stroke-width="1.5" fill="none" d="M10 6l-4 4 4 4m5-8 4 4-4 4M14 4l-3 12"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+    <text x="48.0" y="14">Frontend</text>
+    <text x="108.5" y="14">JS + CSS</text>
+  </g>
+</svg>
