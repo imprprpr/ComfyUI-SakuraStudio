@@ -1,0 +1,11 @@
+name: mobile
+description: A LAN client for the Sakura Studio ComfyUI setup.
+publish_to: none
+version: 0.8.2+12
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  uses-material-design: true

@@ -16,6 +16,12 @@ Sakura Studio is an independent Windows desktop launcher and theme extension for
 
 Follow five startup stages based on backend logs, switch between six themes, set a local wallpaper and monitor RAM and VRAM. Press F11 for full screen. The desktop window and backend initialize in parallel. The launcher reuses an existing local server when available.
 
+## Android companion
+
+Sakura Mobile pairs with ComfyUI on your PC. Use it to generate images, manage LoRA recipes, browse and save artwork, caption images, and upscale them. Requires Android 10 or later and an ARM64 device.
+
+[Download APK](https://github.com/imprprpr/ComfyUI-SakuraStudio/releases/tag/mobile-v0.8.2) · [Setup and build guide (Chinese)](SakuraMobile/README.md)
+
 ## Installation
 
 Development preview for Windows 10/11. Requires a working portable installation, Microsoft Edge WebView2 Runtime and VBScript. The launcher and theme controls are currently in Chinese.

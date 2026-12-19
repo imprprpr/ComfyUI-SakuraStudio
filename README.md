@@ -21,6 +21,12 @@ Sakura Studio 是面向 [ComfyUI Windows 便携版](https://github.com/Comfy-Org
 - **桌面操作**　按 F11 切换全屏，从「主题」面板打开输出目录，在顶栏查看显存和内存用量。
 - **启动优化**　窗口和后端并行初始化，复用已运行的本地服务，为自定义壁纸缓存启动预览。
 
+## Android 手机端
+
+Sakura Mobile 支持手机配对电脑上的 ComfyUI，可提交出图任务、管理 LoRA 配方、浏览和保存作品，以及调用电脑上的图片反推与超分。支持 Android 10+、ARM64。
+
+[下载 APK](https://github.com/imprprpr/ComfyUI-SakuraStudio/releases/tag/mobile-v0.8.2) · [连接与构建指南](SakuraMobile/README.md)
+
 ## 安装
 
 开发预览版，适用于 Windows 10/11。请先确认 ComfyUI 便携版可以正常运行，系统已安装 Microsoft Edge WebView2 Runtime，并允许运行 VBScript。界面扩展目前使用中文。
